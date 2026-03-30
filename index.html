@@ -1,0 +1,464 @@
+
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&family=Lora:ital,wght@0,500;1,400&display=swap');
+:root {
+  --bg:#fdf9f5; --card:#fff; --ink:#2d2a26; --ink2:#6b6560; --ink3:#a09890;
+  --accent:#e07b4a; --accent2:#f4a574; --pale:#fef3ec;
+  --teal:#3a9e8f; --teal-pale:#eaf6f4; --border:#e8e2db;
+}
+* { box-sizing:border-box; margin:0; padding:0; }
+body { font-family:'Nunito',sans-serif; background:var(--bg); }
+.topbar { background:var(--card); border-bottom:1px solid var(--border); padding:11px 18px;
+  display:flex; align-items:center; justify-content:space-between; }
+.topbar-logo { font-family:'Lora',serif; font-size:14px; color:var(--ink); }
+.step-lbl { font-size:11px; color:var(--ink3); font-weight:700; }
+.prog-wrap { height:4px; background:var(--border); }
+.prog-fill { height:100%; background:linear-gradient(90deg,var(--accent),var(--accent2)); border-radius:2px; transition:width .5s; }
+.wrap { max-width:520px; margin:0 auto; padding:20px 14px 90px; }
+.wcard { background:var(--card); border-radius:16px; box-shadow:0 4px 28px rgba(0,0,0,.08); padding:36px 24px; text-align:center; }
+.w-emoji { font-size:56px; margin-bottom:14px; }
+.w-title { font-family:'Lora',serif; font-size:23px; color:var(--ink); margin-bottom:10px; line-height:1.3; }
+.w-text { font-size:13px; color:var(--ink2); line-height:1.8; margin-bottom:20px; }
+.w-chips { display:flex; gap:8px; justify-content:center; margin-bottom:22px; flex-wrap:wrap; }
+.w-chip { background:var(--bg); border-radius:8px; padding:7px 13px; font-size:11px; font-weight:700; color:var(--ink2); }
+.w-input { width:100%; padding:13px 15px; border:2px solid var(--border); border-radius:11px;
+  font-family:'Nunito',sans-serif; font-size:15px; outline:none; margin-bottom:12px; transition:border-color .2s; }
+.w-input:focus { border-color:var(--accent); }
+.btn-start { width:100%; padding:16px; background:linear-gradient(135deg,var(--accent),var(--accent2));
+  color:#fff; border:none; border-radius:12px; font-family:'Nunito',sans-serif; font-size:16px;
+  font-weight:800; cursor:pointer; box-shadow:0 5px 20px rgba(224,123,74,.4); transition:all .2s; }
+.btn-start:hover { transform:translateY(-2px); }
+.qcard { background:var(--card); border-radius:16px; box-shadow:0 4px 28px rgba(0,0,0,.08); padding:28px 22px;
+  animation:sI .32s cubic-bezier(.4,0,.2,1); }
+@keyframes sI { from{opacity:0;transform:translateY(16px) scale(.98)} to{opacity:1;transform:none} }
+.q-em { font-size:42px; text-align:center; margin-bottom:12px; }
+.q-lbl { font-size:10px; font-weight:800; letter-spacing:.12em; text-transform:uppercase; color:var(--accent); text-align:center; margin-bottom:5px; }
+.q-title { font-size:19px; font-weight:800; color:var(--ink); text-align:center; line-height:1.3; margin-bottom:6px; }
+.q-sub { font-size:12px; color:var(--ink2); text-align:center; line-height:1.6; margin-bottom:20px; }
+.mhint { text-align:center; font-size:11px; color:var(--ink3); margin-bottom:10px; }
+.opts { display:flex; flex-direction:column; gap:8px; }
+.opts.grid { flex-direction:row; flex-wrap:wrap; }
+.opt { display:flex; align-items:center; gap:11px; padding:13px 16px;
+  border:2px solid var(--border); border-radius:12px; cursor:pointer;
+  font-family:'Nunito',sans-serif; font-size:13px; font-weight:600; color:var(--ink);
+  background:var(--card); transition:all .18s; text-align:left; width:100%; }
+.opts.grid .opt { width:auto; flex:1 1 calc(50% - 4px); }
+.opt:hover { border-color:var(--accent2); background:var(--pale); transform:translateX(2px); }
+.opt.sel { border-color:var(--accent); background:var(--pale); color:var(--accent); }
+.opt.sel.multi { border-color:var(--teal); background:var(--teal-pale); color:var(--teal); }
+.opt-ic { font-size:20px; flex-shrink:0; }
+.opt-bd { flex:1; }
+.opt-ht { font-size:10px; font-weight:400; color:var(--ink3); margin-top:1px; }
+.chk { margin-left:auto; font-size:14px; font-weight:800; color:var(--teal); }
+.faces { display:flex; gap:4px; flex-wrap:wrap; justify-content:center; }
+.fbtn { display:flex; flex-direction:column; align-items:center; gap:3px;
+  padding:8px 4px; border:2px solid var(--border); border-radius:10px; cursor:pointer;
+  transition:all .18s; background:none; min-width:40px; }
+.fbtn:hover { border-color:var(--accent); transform:scale(1.07); }
+.fbtn.sel { border-color:var(--accent); background:var(--pale); }
+.fem { font-size:22px; }
+.fn { font-size:9px; font-weight:700; color:var(--ink3); }
+.fbtn.sel .fn { color:var(--accent); }
+.flabels { display:flex; justify-content:space-between; font-size:10px; color:var(--ink3); margin-top:6px; }
+.ta { width:100%; padding:13px 15px; border:2px solid var(--border); border-radius:12px;
+  font-family:'Nunito',sans-serif; font-size:14px; color:var(--ink); resize:none;
+  outline:none; transition:border-color .2s; line-height:1.5; min-height:110px; }
+.ta:focus { border-color:var(--accent); }
+.skip { text-align:center; margin-top:10px; font-size:11px; color:var(--ink3); cursor:pointer; text-decoration:underline; }
+.nav { position:fixed; bottom:0; left:0; right:0; background:var(--card);
+  border-top:1px solid var(--border); padding:12px 16px; display:flex; gap:10px;
+  max-width:520px; left:50%; transform:translateX(-50%); width:100%; z-index:40; }
+.bbk { padding:12px 16px; border:2px solid var(--border); border-radius:10px; background:none;
+  font-family:'Nunito',sans-serif; font-size:13px; font-weight:700; color:var(--ink2); cursor:pointer; }
+.bbk:hover { border-color:var(--ink2); }
+.bnx { flex:1; padding:12px; border:none; border-radius:10px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));
+  font-family:'Nunito',sans-serif; font-size:14px; font-weight:800; color:#fff; cursor:pointer;
+  box-shadow:0 3px 14px rgba(224,123,74,.35); transition:all .2s; }
+.bnx:hover:not(:disabled) { transform:translateY(-2px); }
+.bnx:disabled { opacity:.4; cursor:not-allowed; }
+
+/* REPORT SCREEN */
+.rcard { background:var(--card); border-radius:16px; box-shadow:0 4px 28px rgba(0,0,0,.08); overflow:hidden; }
+.rhead { background:linear-gradient(135deg,#1f3a5f,#2e5c8e); color:#fff; padding:24px; text-align:center; }
+.rhem { font-size:44px; margin-bottom:8px; }
+.rt { font-family:'Lora',serif; font-size:19px; margin-bottom:4px; }
+.rs { font-size:11px; opacity:.6; }
+.rbody { padding:24px; }
+
+/* Report sections */
+.rep-section { margin-bottom:20px; border-bottom:1px solid var(--border); padding-bottom:16px; }
+.rep-section:last-child { border-bottom:none; margin-bottom:0; padding-bottom:0; }
+.rep-section-title { font-size:10px; font-weight:800; letter-spacing:.1em; text-transform:uppercase;
+  color:var(--accent); margin-bottom:10px; display:flex; align-items:center; gap:6px; }
+.rep-row { display:flex; gap:8px; margin-bottom:8px; }
+.rep-label { font-size:12px; font-weight:700; color:var(--ink2); min-width:140px; flex-shrink:0; }
+.rep-value { font-size:12px; color:var(--ink); line-height:1.5; }
+.rep-value.highlight { background:var(--pale); border:1px solid var(--accent2); border-radius:6px;
+  padding:2px 8px; font-weight:700; color:var(--accent); }
+.rep-tag { display:inline-block; background:var(--teal-pale); border:1px solid var(--teal);
+  color:var(--teal); font-size:11px; font-weight:600; padding:2px 8px; border-radius:12px; margin:2px 2px 2px 0; }
+
+/* Action buttons */
+.action-btns { display:flex; flex-direction:column; gap:10px; margin-top:20px; }
+.btn-mail { width:100%; padding:15px; background:linear-gradient(135deg,#1f3a5f,#2e5c8e);
+  color:#fff; border:none; border-radius:12px; font-family:'Nunito',sans-serif; font-size:15px;
+  font-weight:800; cursor:pointer; box-shadow:0 4px 18px rgba(31,58,95,.35); transition:all .2s;
+  display:flex; align-items:center; justify-content:center; gap:8px; }
+.btn-mail:hover { transform:translateY(-2px); box-shadow:0 8px 24px rgba(31,58,95,.4); }
+.btn-copy { width:100%; padding:13px; background:var(--card); border:2px solid var(--border);
+  border-radius:12px; font-family:'Nunito',sans-serif; font-size:14px; font-weight:700;
+  color:var(--ink2); cursor:pointer; transition:all .2s;
+  display:flex; align-items:center; justify-content:center; gap:8px; }
+.btn-copy:hover { border-color:var(--teal); color:var(--teal); background:var(--teal-pale); }
+.btn-copy.copied { border-color:var(--teal); color:var(--teal); background:var(--teal-pale); }
+.mail-info { background:var(--teal-pale); border:1px solid var(--teal); border-radius:10px;
+  padding:12px 14px; font-size:12px; color:#1f6b5f; line-height:1.6; margin-top:4px; }
+.mail-info strong { color:var(--teal); }
+.btnrs { width:100%; margin-top:10px; padding:12px; border:2px solid var(--border); border-radius:10px;
+  background:none; font-family:'Nunito',sans-serif; font-size:12px; font-weight:700; color:var(--ink2); cursor:pointer; }
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+const DEST_EMAIL = 'pazienti@opusmedica.org';
+
+const QUESTIONS = [
+  { id:"durata", emoji:"📅", label:"Il tuo dolore", title:"Da quanto tempo hai questo dolore?", sub:"Pensa al dolore principale che ti ha portato qui oggi.", type:"single",
+    opts:[{v:"Pochi giorni (meno di 1 settimana)",ic:"🕐",t:"Pochi giorni",h:"Meno di una settimana"},{v:"2-4 settimane",ic:"📆",t:"Qualche settimana",h:"2-4 settimane"},{v:"1-3 mesi",ic:"🗓️",t:"Qualche mese",h:"1-3 mesi fa"},{v:"3-12 mesi",ic:"📊",t:"Diversi mesi",h:"3-12 mesi fa"},{v:"Più di 1 anno",ic:"📈",t:"Da più di un anno",h:"Dolore cronico"}]},
+  { id:"sede", emoji:"🫀", label:"Localizzazione", title:"Dove senti il dolore?", sub:"Puoi selezionare più zone — tocca tutto quello che fa male.", type:"multi",
+    opts:[{v:"Testa / Viso",ic:"🧠"},{v:"Collo",ic:"🧣"},{v:"Spalla destra",ic:"💪"},{v:"Spalla sinistra",ic:"💪"},{v:"Braccio / Gomito",ic:"🦾"},{v:"Polso / Mano",ic:"🤚"},{v:"Torace / Petto",ic:"🫁"},{v:"Addome",ic:"🫃"},{v:"Schiena alta",ic:"🔙"},{v:"Schiena bassa / Lombare",ic:"🔙"},{v:"Anca / Gluteo",ic:"🦷"},{v:"Coscia / Ginocchio",ic:"🦵"},{v:"Gamba / Polpaccio",ic:"🦿"},{v:"Piede / Caviglia",ic:"🦶"},{v:"Dolore diffuso ovunque",ic:"🌐"}]},
+  { id:"nrs_ora", emoji:"😣", label:"Intensità adesso", title:"Quanto fa male in questo momento?", sub:"Scegli la faccia che descrive meglio il tuo dolore adesso.", type:"face"},
+  { id:"nrs_max", emoji:"📊", label:"Momento peggiore", title:"Qual è stato il momento peggiore nell'ultima settimana?", sub:"Nel giorno più brutto, quanto era forte il dolore?", type:"face"},
+  { id:"qualita", emoji:"🔍", label:"Tipo di dolore", title:"Come descriveresti il tuo dolore?", sub:"Scegli le parole più vicine a quello che senti. Puoi sceglierne più di una.", type:"multi",
+    opts:[{v:"Bruciante, come fuoco sulla pelle",ic:"🔥",t:"Bruciante",h:"Come fuoco o calore sulla pelle"},{v:"A pugnalate, a scosse elettriche",ic:"⚡",t:"A scosse / a pugnalate",h:"Fiammate improvvise, scariche"},{v:"Sordo e pesante, come un peso",ic:"🪨",t:"Pesante e sordo",h:"Come un peso o pressione continua"},{v:"Pulsante, come il battito del cuore",ic:"💓",t:"Pulsante",h:"Come il battito che fa male"},{v:"Crampi, come un morso",ic:"🦷",t:"Come un crampo o un morso",h:"Si stringe e si allenta"},{v:"Formicolio, punture di spilli",ic:"📍",t:"Formicolio / punture di spilli",h:"La zona è addormentata o formica"},{v:"Difficile da descrivere, diffuso ovunque",ic:"🌫️",t:"Difficile da descrivere",h:"Non riesco a spiegarlo bene"}]},
+  { id:"andamento", emoji:"⏰", label:"Andamento", title:"Quando senti il dolore?", sub:"Scegli quello che descrive meglio come si comporta il tuo dolore.", type:"single",
+    opts:[{v:"Sempre presente, mai si ferma",ic:"🔴",t:"È sempre lì, non si ferma mai",h:"Dolore continuo h24"},{v:"Quasi sempre, con momenti di pausa",ic:"🟠",t:"Quasi sempre, ma ogni tanto migliora",h:"Con piccole pause"},{v:"Va e viene nel corso della giornata",ic:"🟡",t:"Va e viene durante il giorno",h:"Episodi che si ripetono"},{v:"Crisi improvvise molto intense",ic:"⚡",t:"Crisi improvvise e molto forti",h:"Poi passa del tutto"},{v:"Soprattutto di notte",ic:"🌙",t:"Soprattutto di notte",h:"Mi sveglia o mi impedisce di dormire"},{v:"Soprattutto al mattino appena sveglio",ic:"🌅",t:"Soprattutto al mattino",h:"Peggiore subito dopo essermi svegliato"}]},
+  { id:"peggiora", emoji:"⬆️", label:"Fattori aggravanti", title:"Cosa fa peggiorare il dolore?", sub:"Seleziona tutto quello che, quando lo fai o capita, ti fa stare peggio.", type:"multi",
+    opts:[{v:"Muoversi, camminare, fare sforzi",ic:"🚶",t:"Muoversi o fare sforzi"},{v:"Stare fermo a lungo",ic:"🪑",t:"Stare fermo troppo a lungo"},{v:"Il freddo o l'umidità",ic:"❄️",t:"Il freddo o l'umidità"},{v:"Il caldo",ic:"🌡️",t:"Il caldo"},{v:"Lo stress e le preoccupazioni",ic:"😰",t:"Lo stress e le preoccupazioni"},{v:"La stanchezza",ic:"😴",t:"La stanchezza"},{v:"Il tocco anche leggero sulla zona",ic:"👋",t:"Anche solo il tocco sulla zona"},{v:"Il cambio del tempo / meteo",ic:"🌦️",t:"Il cambio di tempo / meteo"}]},
+  { id:"migliora", emoji:"⬇️", label:"Fattori allevianti", title:"Cosa ti aiuta a stare meglio?", sub:"Cosa riesce a calmare o ridurre il dolore, anche solo un po'?", type:"multi",
+    opts:[{v:"Il riposo",ic:"🛋️",t:"Riposarsi"},{v:"Il calore (borsa calda, bagno caldo)",ic:"🛁",t:"Calore (borsa calda, bagno)"},{v:"Il freddo (ghiaccio)",ic:"🧊",t:"Freddo o ghiaccio"},{v:"I farmaci antidolorifici",ic:"💊",t:"Antidolorifici"},{v:"Il massaggio o la fisioterapia",ic:"🤲",t:"Massaggio o fisioterapia"},{v:"Muoversi / fare una passeggiata leggera",ic:"🚶",t:"Muoversi un po'"},{v:"Distrarsi (leggere, guardare TV)",ic:"📺",t:"Distrarsi con qualcosa"},{v:"Niente aiuta davvero",ic:"❌",t:"Niente aiuta davvero"}]},
+  { id:"sensazioni", emoji:"⚡", label:"Sensazioni associate", title:"Senti anche queste cose nella zona che fa male?", sub:"Alcune di queste sensazioni ci aiutano a capire meglio il tipo di dolore.", type:"multi",
+    opts:[{v:"Formicolio o intorpidimento (come quando si addormenta un arto)",ic:"😶‍🌫️",t:"Formicolio o intorpidimento",h:"Come quando si addormenta il braccio"},{v:"Debolezza muscolare, l'arto sembra cedere",ic:"💪",t:"Debolezza, l'arto sembra cedere"},{v:"Anche un leggero tocco fa molto male",ic:"🫆",t:"Anche un tocco leggero fa malissimo",h:"Le lenzuola, i vestiti danno fastidio"},{v:"Gonfiore o zona rossa visibile",ic:"🔴",t:"Gonfiore o zona rossa"},{v:"Rigidità al mattino nelle articolazioni",ic:"🦾",t:"Rigidità al mattino nelle articolazioni"},{v:"Nessuna di queste",ic:"✅",t:"No, niente di tutto questo"}]},
+  { id:"sonno", emoji:"🌙", label:"Riposo notturno", title:"Il dolore disturba il tuo sonno?", sub:"Pensa alle ultime due settimane.", type:"single",
+    opts:[{v:"No, dormo bene nonostante il dolore",ic:"😴",t:"Dormo bene, il dolore non mi disturba"},{v:"Ho qualche difficoltà ad addormentarmi",ic:"🥱",t:"Faccio fatica ad addormentarmi"},{v:"Mi sveglio spesso di notte per il dolore",ic:"😵",t:"Mi sveglio spesso di notte"},{v:"Al mattino mi sveglio già stanco, sonno non ristoratore",ic:"🫠",t:"Mi sveglio già stanco, il sonno non riposa"},{v:"Il dolore mi impedisce quasi del tutto di dormire",ic:"😩",t:"Non riesco quasi a dormire"}]},
+  { id:"umore", emoji:"💭", label:"Come ti senti", title:"Come ti senti emotivamente di questi tempi?", sub:"Il dolore cronico spesso cambia anche il nostro umore. Non c'è risposta sbagliata.", type:"multi",
+    opts:[{v:"Mi sento abbastanza bene, l'umore regge",ic:"😊",t:"L'umore regge, sto abbastanza bene"},{v:"Mi sento più triste e giù del solito",ic:"😔",t:"Mi sento più triste e giù del solito"},{v:"Sono spesso ansioso/a o preoccupato/a",ic:"😟",t:"Sono spesso ansioso/a o preoccupato/a"},{v:"Mi innervosisco e mi irrito facilmente",ic:"😤",t:"Mi innervosisco e mi irrito facilmente"},{v:"Ho perso interesse per le cose che amavo",ic:"😑",t:"Ho perso interesse per le cose che amavo"},{v:"Mi sento senza speranza riguardo al dolore",ic:"😞",t:"Mi sento senza speranza per il futuro"}]},
+  { id:"limitazione", emoji:"🏠", label:"Vita quotidiana", title:"Quanto il dolore limita la tua vita di ogni giorno?", sub:"Pensa alle attività quotidiane: lavoro, casa, svago, uscite.", type:"single",
+    opts:[{v:"Quasi per niente, riesco a fare tutto",ic:"✅",t:"Quasi per niente – faccio tutto normalmente"},{v:"Un po', alcune cose sono più difficili",ic:"🟡",t:"Un po' – alcune cose sono più difficili"},{v:"Parecchio, ho dovuto ridurre molte attività",ic:"🟠",t:"Parecchio – ho ridotto molto le mie attività"},{v:"Moltissimo, ho smesso di fare la maggior parte delle cose",ic:"🔴",t:"Moltissimo – ho smesso di fare quasi tutto"},{v:"Non riesco più a lavorare o a badare a me stesso",ic:"⛔",t:"Non riesco più a lavorare o a badare a me stesso"}]},
+  { id:"causa", emoji:"💥", label:"Causa del dolore", title:"Sai perché è iniziato questo dolore?", sub:"Anche se non sei sicuro/a, scegli quello che ti sembra più vicino alla tua situazione.", type:"single",
+    opts:[{v:"Dopo un incidente o trauma (caduta, botta, incidente)",ic:"🚗",t:"Dopo un incidente o una caduta"},{v:"Dopo un'operazione chirurgica",ic:"🏥",t:"Dopo un'operazione"},{v:"Dopo una malattia o infezione",ic:"🦠",t:"Dopo una malattia o infezione"},{v:"È iniziato pian piano, senza una causa evidente",ic:"🐢",t:"È iniziato pian piano, senza causa evidente"},{v:"Non lo so, è apparso improvvisamente senza motivo",ic:"❓",t:"Non lo so, è apparso improvvisamente"}]},
+  { id:"cure_pregresse", emoji:"💊", label:"Cure precedenti", title:"Hai già provato qualcosa per curare questo dolore?", sub:"Seleziona tutto quello che hai già provato.", type:"multi",
+    opts:[{v:"Antidolorifici da banco (aspirina, ibuprofene, paracetamolo)",ic:"💊",t:"Antidolorifici comuni",h:"Aspirina, Tachipirina, Moment…"},{v:"Farmaci prescritti dal medico",ic:"📋",t:"Farmaci prescritti dal medico"},{v:"Fisioterapia o riabilitazione",ic:"🤸",t:"Fisioterapia o riabilitazione"},{v:"Infiltrazioni / iniezioni di cortisone o anestetici",ic:"💉",t:"Infiltrazioni o iniezioni"},{v:"Agopuntura o terapie alternative",ic:"🪡",t:"Agopuntura o terapie alternative"},{v:"Supporto psicologico",ic:"🧠",t:"Supporto psicologico"},{v:"Non ho ancora provato niente",ic:"🆕",t:"Non ho ancora provato niente"}]},
+  { id:"attivita_fisica", emoji:"🏃", label:"Stile di vita", title:"Com'è la tua attività fisica di solito?", sub:"Prima del dolore o in questo periodo.", type:"single",
+    opts:[{v:"Molto sedentario, mi muovo poco",ic:"🛋️",t:"Molto sedentario"},{v:"Qualche camminata, movimento leggero",ic:"🚶",t:"Qualche camminata, movimento leggero"},{v:"Sport o attività fisica regolare (1-3 volte/sett)",ic:"🏊",t:"Sport o attività regolare"},{v:"Attività fisica intensa e frequente",ic:"🏋️",t:"Attività fisica intensa e frequente"}]},
+  { id:"note_libere", emoji:"✍️", label:"Parole tue", title:"C'è qualcosa che vuoi aggiungere?", sub:"Scrivi liberamente tutto quello che ti sembra importante e non è emerso dalle domande precedenti.", type:"text"},
+];
+
+const FACES = ["😊","🙂","😐","😕","😟","😣","😖","😫","😤","😰","😱"];
+
+const LABELS = {
+  durata: "Durata del dolore",
+  sede: "Sede del dolore",
+  nrs_ora: "Intensità attuale (NRS 0-10)",
+  nrs_max: "Intensità massima ultima settimana (NRS 0-10)",
+  qualita: "Tipo / qualità del dolore",
+  andamento: "Andamento temporale",
+  peggiora: "Fattori aggravanti",
+  migliora: "Fattori allevianti",
+  sensazioni: "Sensazioni associate",
+  sonno: "Qualità del sonno",
+  umore: "Stato emotivo",
+  limitazione: "Limitazione funzionale",
+  causa: "Causa percepita",
+  cure_pregresse: "Cure pregresse",
+  attivita_fisica: "Attività fisica",
+  note_libere: "Note libere del paziente"
+};
+
+let state = { screen:'welcome', nome:'', cognome:'', qIdx:0, answers:{} };
+
+function isAnswered() {
+  const q = QUESTIONS[state.qIdx];
+  if (!q) return false;
+  if (q.type === 'text') return true;
+  const a = state.answers[q.id];
+  if (q.type === 'face') return a !== undefined && a !== null;
+  if (q.type === 'multi') return Array.isArray(a) && a.length > 0;
+  return a !== undefined && a !== null && a !== '';
+}
+
+function buildReportText() {
+  const a = state.answers;
+  const arr = v => Array.isArray(v) ? (v.length ? v.join('; ') : '—') : (v !== undefined && v !== null && v !== '' ? v : '—');
+  const now = new Date().toLocaleDateString('it-IT', {day:'2-digit',month:'long',year:'numeric', hour:'2-digit', minute:'2-digit'});
+  const nomeCompleto = [state.nome, state.cognome].filter(Boolean).join(' ') || 'Non specificato';
+
+  let txt = `QUESTIONARIO SUL DOLORE – OPUS MEDICA
+============================================
+Data compilazione: ${now}
+Paziente: ${nomeCompleto}
+============================================
+
+`;
+
+  const sections = [
+    { title: "DOLORE — CARATTERISTICHE PRINCIPALI", keys: ["durata","sede","nrs_ora","nrs_max","qualita","andamento"] },
+    { title: "FATTORI MODULATORI", keys: ["peggiora","migliora"] },
+    { title: "SINTOMI ASSOCIATI E SONNO", keys: ["sensazioni","sonno"] },
+    { title: "STATO PSICOLOGICO E FUNZIONALE", keys: ["umore","limitazione"] },
+    { title: "ANAMNESI E STILE DI VITA", keys: ["causa","cure_pregresse","attivita_fisica"] },
+    { title: "NOTE AGGIUNTIVE", keys: ["note_libere"] },
+  ];
+
+  sections.forEach(sec => {
+    txt += `\n--- ${sec.title} ---\n`;
+    sec.keys.forEach(k => {
+      const val = a[k];
+      let display = '—';
+      if (k === 'nrs_ora' || k === 'nrs_max') {
+        display = val !== undefined && val !== null ? `${val}/10` : '—';
+      } else {
+        display = arr(val);
+      }
+      txt += `${LABELS[k] || k}: ${display}\n`;
+    });
+  });
+
+  txt += `\n============================================\nQuestionario inviato tramite portale Opus Medica\nDestinatario: ${DEST_EMAIL}\n============================================`;
+  return txt;
+}
+
+function getMailtoLink() {
+  const nomeCompleto = [state.nome, state.cognome].filter(Boolean).join(' ') || 'Paziente';
+  const subject = encodeURIComponent(`Questionario Dolore – ${nomeCompleto}`);
+  const body = encodeURIComponent(buildReportText());
+  return `mailto:${DEST_EMAIL}?subject=${subject}&body=${body}`;
+}
+
+function copyReport() {
+  const txt = buildReportText();
+  if (navigator.clipboard) {
+    navigator.clipboard.writeText(txt).then(() => {
+      const btn = document.getElementById('btn-copy');
+      if (btn) { btn.textContent = '✓ Copiato!'; btn.classList.add('copied'); setTimeout(()=>{ btn.textContent = '📋 Copia il testo'; btn.classList.remove('copied'); }, 2000); }
+    });
+  } else {
+    const ta = document.createElement('textarea');
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    document.execCommand('copy'); document.body.removeChild(ta);
+    const btn = document.getElementById('btn-copy');
+    if (btn) { btn.textContent = '✓ Copiato!'; btn.classList.add('copied'); setTimeout(()=>{ btn.textContent = '📋 Copia il testo'; btn.classList.remove('copied'); }, 2000); }
+  }
+}
+
+function renderReport() {
+  const a = state.answers;
+  const arr = v => Array.isArray(v) ? v : (v ? [v] : []);
+  const val = v => v !== undefined && v !== null && v !== '' ? v : '—';
+  const nrs = v => v !== undefined && v !== null ? `${v}/10` : '—';
+  const nomeCompleto = [state.nome, state.cognome].filter(Boolean).join(' ') || 'Non specificato';
+  const now = new Date().toLocaleDateString('it-IT', {day:'2-digit',month:'long',year:'numeric'});
+
+  const tagsHtml = items => items.length
+    ? items.map(t => `<span class="rep-tag">${t}</span>`).join('')
+    : '<span style="color:var(--ink3);font-size:12px;">—</span>';
+
+  const row = (label, value) => `
+    <div class="rep-row">
+      <div class="rep-label">${label}</div>
+      <div class="rep-value">${value}</div>
+    </div>`;
+
+  return `
+  <div class="rcard">
+    <div class="rhead">
+      <div class="rhem">📋</div>
+      <div class="rt">Report Questionario Dolore</div>
+      <div class="rs">${nomeCompleto} · ${now}</div>
+    </div>
+    <div class="rbody">
+
+      <div class="rep-section">
+        <div class="rep-section-title">👤 Dati paziente</div>
+        ${row('Nome e cognome', `<span class="highlight">${nomeCompleto}</span>`)}
+        ${row('Data compilazione', now)}
+        ${row('Destinatario report', `<strong>${DEST_EMAIL}</strong>`)}
+      </div>
+
+      <div class="rep-section">
+        <div class="rep-section-title">🩺 Caratteristiche del dolore</div>
+        ${row('Durata', val(a.durata))}
+        ${row('Sede', tagsHtml(arr(a.sede)))}
+        ${row('Intensità attuale', `<span class="highlight">${nrs(a.nrs_ora)}</span>`)}
+        ${row('Intensità massima', `<span class="highlight">${nrs(a.nrs_max)}</span>`)}
+        ${row('Tipo di dolore', tagsHtml(arr(a.qualita)))}
+        ${row('Andamento', val(a.andamento))}
+      </div>
+
+      <div class="rep-section">
+        <div class="rep-section-title">⬆️⬇️ Fattori modulatori</div>
+        ${row('Peggiora con', tagsHtml(arr(a.peggiora)))}
+        ${row('Migliora con', tagsHtml(arr(a.migliora)))}
+      </div>
+
+      <div class="rep-section">
+        <div class="rep-section-title">⚡ Sintomi associati e sonno</div>
+        ${row('Sensazioni associate', tagsHtml(arr(a.sensazioni)))}
+        ${row('Qualità del sonno', val(a.sonno))}
+      </div>
+
+      <div class="rep-section">
+        <div class="rep-section-title">💭 Stato psicologico e funzionale</div>
+        ${row('Umore / stato emotivo', tagsHtml(arr(a.umore)))}
+        ${row('Limitazione quotidiana', val(a.limitazione))}
+      </div>
+
+      <div class="rep-section">
+        <div class="rep-section-title">📋 Anamnesi e stile di vita</div>
+        ${row('Causa percepita', val(a.causa))}
+        ${row('Cure pregresse', tagsHtml(arr(a.cure_pregresse)))}
+        ${row('Attività fisica', val(a.attivita_fisica))}
+      </div>
+
+      ${a.note_libere ? `
+      <div class="rep-section">
+        <div class="rep-section-title">✍️ Note libere</div>
+        <div class="rep-value" style="font-style:italic;line-height:1.6;">"${a.note_libere}"</div>
+      </div>` : ''}
+
+      <div class="action-btns">
+        <a href="${getMailtoLink()}" class="btn-mail">
+          ✉️ &nbsp;Invia per email a ${DEST_EMAIL}
+        </a>
+        <button class="btn-copy" id="btn-copy" onclick="copyReport()">
+          📋 Copia il testo del report
+        </button>
+        <div class="mail-info">
+          Il pulsante aprirà la tua app email con il report già pronto. Se preferisci, usa <strong>"Copia il testo"</strong> e incollalo manualmente in una nuova email a <strong>${DEST_EMAIL}</strong>
+        </div>
+      </div>
+
+    </div>
+  </div>
+  <button class="btnrs" onclick="restart()">← Ricomincia dall'inizio</button>`;
+}
+
+function render() {
+  const s = state;
+  const progress = s.screen==='welcome' ? 0 : s.screen==='result' ? 100 : Math.round((s.qIdx/QUESTIONS.length)*100);
+  const q = QUESTIONS[s.qIdx];
+  let topLabel = s.screen==='welcome'?'Inizio':s.screen==='result'?'Completato ✓':`${s.qIdx+1} / ${QUESTIONS.length}`;
+  let mainHTML = '';
+
+  if (s.screen === 'welcome') {
+    mainHTML = `
+    <div class="wcard">
+      <div class="w-emoji">👋</div>
+      <div class="w-title">Ciao, raccontaci come stai</div>
+      <div class="w-text">Questo breve questionario ci aiuta a capire meglio il tuo dolore.<br><strong>Non ci sono risposte giuste o sbagliate</strong> — descrivi solo quello che senti davvero.<br><br>Il report verrà inviato al tuo medico di <strong>Opus Medica</strong>.</div>
+      <div class="w-chips"><div class="w-chip">⏱ ~8 minuti</div><div class="w-chip">💬 Domande semplici</div><div class="w-chip">📧 Inviato al medico</div></div>
+      <input class="w-input" type="text" id="inp-nome" placeholder="Il tuo nome..." value="${s.nome}">
+      <input class="w-input" type="text" id="inp-cognome" placeholder="Il tuo cognome..." value="${s.cognome}" style="margin-top:-4px">
+      <button class="btn-start" onclick="startQ()">Cominciamo →</button>
+    </div>`;
+  } else if (s.screen === 'questions' && q) {
+    let body = '';
+    if (q.type === 'single') {
+      body = `<div class="opts">${q.opts.map(o=>`
+        <button class="opt${s.answers[q.id]===o.v?' sel':''}" onclick="pickSingle('${q.id}','${o.v.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')">
+          <span class="opt-ic">${o.ic}</span>
+          <span class="opt-bd">${o.t||o.v}${o.h?`<div class="opt-ht">${o.h}</div>`:''}</span>
+        </button>`).join('')}</div>`;
+    } else if (q.type === 'multi') {
+      const sel = s.answers[q.id]||[];
+      const grid = q.opts.length > 6;
+      body = `<div class="mhint">Tocca per selezionare / deselezionare</div>
+        <div class="opts${grid?' grid':''}">
+        ${q.opts.map(o=>{
+          const isSel = sel.includes(o.v);
+          return `<button class="opt${isSel?' sel multi':''}" onclick="toggleMulti('${q.id}','${o.v.replace(/\\/g,'\\\\').replace(/'/g,"\\'")}')">
+            <span class="opt-ic">${o.ic}</span>
+            <span class="opt-bd">${o.t||o.v}${o.h?`<div class="opt-ht">${o.h}</div>`:''}</span>
+            ${isSel?'<span class="chk">✓</span>':''}
+          </button>`;
+        }).join('')}</div>`;
+    } else if (q.type === 'face') {
+      body = `<div class="faces">${FACES.map((em,i)=>`
+        <button class="fbtn${s.answers[q.id]===i?' sel':''}" onclick="pickFace('${q.id}',${i})">
+          <span class="fem">${em}</span><span class="fn">${i}</span>
+        </button>`).join('')}</div>
+        <div class="flabels"><span>Nessun dolore</span><span>Il peggiore immaginabile</span></div>`;
+    } else if (q.type === 'text') {
+      body = `<textarea class="ta" id="free-ta" rows="5" placeholder="Scrivi qui quello che vuoi far sapere al medico..." oninput="setFree(this.value)">${s.answers[q.id]||''}</textarea>
+        <div class="skip" onclick="skipText()">Salta, non ho niente da aggiungere →</div>`;
+    }
+    mainHTML = `
+    <div class="qcard" id="qcard">
+      <div class="q-em">${q.emoji}</div>
+      <div class="q-lbl">${q.label}</div>
+      <div class="q-title">${q.title}</div>
+      <div class="q-sub">${q.sub}</div>
+      ${body}
+    </div>`;
+  } else if (s.screen === 'result') {
+    mainHTML = renderReport();
+  }
+
+  const navHTML = s.screen==='questions' ? `
+    <div class="nav">
+      <button class="bbk" onclick="goBack()">←</button>
+      <button class="bnx" onclick="goNext()" ${isAnswered()?'':'disabled'}>
+        ${s.qIdx===QUESTIONS.length-1?'Genera Report →':'Avanti →'}
+      </button>
+    </div>` : '';
+
+  document.getElementById('root').innerHTML = `
+    <div class="topbar">
+      <div class="topbar-logo">🏥 Opus Medica</div>
+      <div class="step-lbl">${topLabel}</div>
+    </div>
+    <div class="prog-wrap"><div class="prog-fill" style="width:${progress}%"></div></div>
+    <div class="wrap">${mainHTML}</div>
+    ${navHTML}`;
+}
+
+function startQ() {
+  state.nome = (document.getElementById('inp-nome')||{}).value||'';
+  state.cognome = (document.getElementById('inp-cognome')||{}).value||'';
+  state.screen = 'questions'; state.qIdx = 0;
+  render();
+}
+function pickSingle(id, val) { state.answers[id] = val; render(); }
+function toggleMulti(id, val) {
+  const cur = state.answers[id]||[];
+  state.answers[id] = cur.includes(val) ? cur.filter(x=>x!==val) : [...cur,val];
+  render();
+}
+function pickFace(id, val) { state.answers[id] = val; render(); }
+function setFree(val) { state.answers['note_libere'] = val; }
+function skipText() { state.answers['note_libere']=''; showResult(); }
+function goNext() {
+  if (state.qIdx < QUESTIONS.length-1) { state.qIdx++; render(); }
+  else showResult();
+}
+function goBack() {
+  if (state.qIdx > 0) { state.qIdx--; render(); }
+  else { state.screen='welcome'; render(); }
+}
+function showResult() { state.screen='result'; render(); }
+function restart() {
+  state = { screen:'welcome', nome:state.nome, cognome:state.cognome, qIdx:0, answers:{} };
+  render();
+}
+
+render();
+</script>
+</body>
+</html>
